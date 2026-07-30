@@ -1,0 +1,11 @@
+{
+  "name": "DreamNet Atlas",
+  "short_name": "Atlas",
+  "description": "Evidence-bound live world intelligence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#11130f",
+  "theme_color": "#11130f",
+  "icons": []
+}
+

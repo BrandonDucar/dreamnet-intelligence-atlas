@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Live world intelligence with evidence-linked events, living claims, and verifiable receipts."
+    />
+    <meta name="theme-color" content="#11130f" />
+    <title>DreamNet Atlas</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <div class="brand-name">DreamNet Atlas</div>
+            <div class="brand-subtitle">Evidence-bound world intelligence</div>
+          </div>
+        </div>
+
+        <div class="system-strip" aria-label="System status">
+          <div class="status-cell">
+            <span class="status-dot" id="system-dot"></span>
+            <span id="system-status">CONNECTING</span>
+          </div>
+          <div class="status-cell">
+            <span class="status-label">EVENTS</span>
+            <strong id="event-count">0</strong>
+          </div>
+          <div class="status-cell">
+            <span class="status-label">CLAIMS</span>
+            <strong id="claim-count">0</strong>
+          </div>
+          <div class="status-cell desktop-only">
+            <span class="status-label">WINDOW</span>
+            <strong>24H</strong>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-button" id="tour-button" title="Open guided tour" aria-label="Open guided tour">
+            <i data-lucide="circle-help"></i>
+          </button>
+          <button class="command-button" id="briefing-button">
+            <i data-lucide="sparkles"></i>
+            Brief me
+          </button>
+        </div>
+      </header>
+
+      <nav class="rail" aria-label="Atlas views">
+        <button class="rail-button active" data-view="feed" title="Event feed">
+          <i data-lucide="radio-tower"></i><span>Feed</span>
+        </button>
+        <button class="rail-button" data-view="claims" title="Living claims">
+          <i data-lucide="network"></i><span>Claims</span>
+        </button>
+        <button class="rail-button" data-view="briefing" title="Intelligence briefing">
+          <i data-lucide="file-search-2"></i><span>Brief</span>
+        </button>
+      </nav>
+
+      <main class="map-stage">
+        <div id="map" aria-label="Live intelligence map"></div>
+
+        <div class="map-toolbar">
+          <button class="icon-button" id="zoom-in" title="Zoom in" aria-label="Zoom in">
+            <i data-lucide="plus"></i>
+          </button>
+          <button class="icon-button" id="zoom-out" title="Zoom out" aria-label="Zoom out">
+            <i data-lucide="minus"></i>
+          </button>
+          <button class="icon-button" id="reset-map" title="Reset map" aria-label="Reset map">
+            <i data-lucide="scan"></i>
+          </button>
+        </div>
+
+        <div class="filter-dock" id="filter-dock" aria-label="Event filters">
+          <button class="filter-chip active" data-filter="all"><span class="swatch all"></span>All</button>
+          <button class="filter-chip" data-filter="seismic"><span class="swatch seismic"></span>Seismic</button>
+          <button class="filter-chip" data-filter="wildfire"><span class="swatch wildfire"></span>Fire</button>
+          <button class="filter-chip" data-filter="storm"><span class="swatch storm"></span>Storm</button>
+          <button class="filter-chip" data-filter="volcano"><span class="swatch volcano"></span>Volcano</button>
+        </div>
+
+        <div class="map-legend">
+          <span><b class="ring reported"></b>Source reported</span>
+          <span><b class="ring verified"></b>Independently verified</span>
+        </div>
+      </main>
+
+      <aside class="intel-panel" id="intel-panel">
+        <div class="panel-header">
+          <div>
+            <div class="eyebrow" id="panel-eyebrow">LIVE WINDOW</div>
+            <h1 id="panel-title">Event Feed</h1>
+          </div>
+          <button class="icon-button mobile-panel-close" id="panel-close" title="Close panel">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div id="panel-content" class="panel-content">
+          <div class="loading-state">
+            <div class="scanner-line"></div>
+            <p>Opening source feeds</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="detail-drawer" id="detail-drawer" aria-hidden="true">
+        <div class="drawer-grip"></div>
+        <div class="drawer-head">
+          <div>
+            <div class="eyebrow" id="detail-category">EVENT</div>
+            <h2 id="detail-title">Select an event</h2>
+          </div>
+          <button class="icon-button" id="detail-close" title="Close details">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div id="detail-body"></div>
+      </section>
+    </div>
+
+    <div class="tour-overlay hidden" id="tour-overlay" role="dialog" aria-modal="true">
+      <div class="tour-dialog">
+        <div class="tour-visual" id="tour-visual">
+          <i data-lucide="globe-2"></i>
+        </div>
+        <div class="tour-progress" id="tour-progress"></div>
+        <div class="eyebrow" id="tour-eyebrow">STEP 1 OF 5</div>
+        <h2 id="tour-title">The world is the workspace</h2>
+        <p id="tour-copy"></p>
+        <div class="tour-actions">
+          <button class="secondary-button" id="tour-back" disabled>
+            <i data-lucide="arrow-left"></i> Back
+          </button>
+          <button class="command-button" id="tour-next">
+            Next <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

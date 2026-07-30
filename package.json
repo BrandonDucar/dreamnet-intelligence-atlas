@@ -1,0 +1,15 @@
+{
+  "name": "dreamnet-intelligence-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Live world intelligence with evidence-linked events, claims, receipts, and agent-ready exports.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check src/index.js && node --check public/app.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.28.1"
+  }
+}

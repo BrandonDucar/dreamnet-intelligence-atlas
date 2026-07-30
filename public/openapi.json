@@ -1,0 +1,46 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DreamNet Atlas API",
+    "version": "0.1.0",
+    "description": "Evidence-linked public world events and bounded intelligence briefings."
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Get runtime and AI posture",
+        "responses": { "200": { "description": "Healthy runtime" } }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "summary": "List normalized evidence-linked events",
+        "responses": { "200": { "description": "Event window" } }
+      }
+    },
+    "/api/briefing": {
+      "post": {
+        "summary": "Generate a bounded briefing from supplied event evidence",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["events"],
+                "properties": {
+                  "events": { "type": "array", "maxItems": 60, "items": { "type": "object" } }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Briefing and deterministic receipt" },
+          "400": { "description": "Invalid evidence payload" }
+        }
+      }
+    }
+  }
+}
+
